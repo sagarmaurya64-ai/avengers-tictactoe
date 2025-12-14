@@ -1,0 +1,169 @@
+:root {
+    --iron-man-color: #ff4d4d;
+    --captain-america-color: #4d94ff;
+    --bg-overlay: rgba(0, 0, 0, 0.7);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+    --neon-glow-x: 0 0 10px var(--iron-man-color), 0 0 20px var(--iron-man-color);
+    --neon-glow-o: 0 0 10px var(--captain-america-color), 0 0 20px var(--captain-america-color);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-overlay);
+    padding: 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    border: var(--glass-border);
+}
+
+.title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    background: linear-gradient(to right, var(--iron-man-color), var(--captain-america-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.player.active.iron-man {
+    box-shadow: var(--neon-glow-x);
+    background: rgba(255, 77, 77, 0.2);
+}
+
+.player.active.captain-america {
+    box-shadow: var(--neon-glow-o);
+    background: rgba(77, 148, 255, 0.2);
+}
+
+.icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.vs {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #888;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 10px;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.cell.x::before {
+    content: '🦾';
+    text-shadow: var(--neon-glow-x);
+}
+
+.cell.o::before {
+    content: '🛡️';
+    text-shadow: var(--neon-glow-o);
+}
+
+.cell.x,
+.cell.o {
+    cursor: not-allowed;
+}
+
+.winning-message {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 4rem;
+    z-index: 10;
+}
+
+.winning-message button {
+    font-size: 2rem;
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 0.5em 1em;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.winning-message button:hover {
+    background-color: white;
+    color: black;
+    box-shadow: 0 0 20px white;
+}
+
+.winning-message.show {
+    display: flex;
+}

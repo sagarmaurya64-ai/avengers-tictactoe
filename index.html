@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avengers Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">CIVIL WAR</h1>
+        <div class="scoreboard">
+            <div class="player iron-man active">
+                <span class="icon">🦾</span>
+                <span class="name">Iron Man</span>
+                <span class="score" id="score-x">0</span>
+            </div>
+            <div class="vs">VS</div>
+            <div class="player captain-america">
+                <span class="icon">🛡️</span>
+                <span class="name">Captain America</span>
+                <span class="score" id="score-o">0</span>
+            </div>
+        </div>
+        <div class="game-board" id="board">
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+        </div>
+        <div class="winning-message" id="winningMessage">
+            <div data-winning-message-text></div>
+            <button id="restartButton">Reassemble</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
